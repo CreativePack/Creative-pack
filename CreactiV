@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CREATIVE PACK - Jabones & Flores</title>
+
+<!-- Fuente cursiva desde Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+/* -------- BODY -------- */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #ffe0f0, #fff0f5, #ffe6d4, #e0f7ff);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+    scroll-behavior: smooth;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* -------- PROMO BANNER -------- */
+#promo-banner {
+    background: #ff4d6d;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-weight: bold;
+    animation: bannerSlide 1.5s ease forwards;
+    font-size: 16px;
+}
+
+@keyframes bannerSlide {
+    0% { transform: translateY(-100%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* -------- HEADER -------- */
+header {
+    background: linear-gradient(90deg, #ff7eb3, #ff758c, #ff90b0);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    animation: fadeIn 1.5s ease forwards;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* -------- HEADER H1 PREMIUM LEGIBLE -------- */
+header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 48px; /* tamaño premium */
+    color: #ff0066; /* sólido y legible */
+    text-shadow: 
+        2px 2px 4px #fff,  /* borde blanco para resaltar */
+        0 0 10px #ff66cc,
+        0 0 20px #ff99cc,
+        0 0 30px #ff3399;
+    animation: headerPulse 2s ease-in-out infinite;
+}
+
+@keyframes headerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* -------- CONTAINER Y PRODUCTOS -------- */
+.container {
+    padding: 25px 20px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+/* -------- CARD -------- */
+.card {
+    background: linear-gradient(135deg, #ffe6f0, #fff5f5, #e0f7ff);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    padding: 12px;
+    text-align: center;
+    transition: 0.4s;
+    position: relative;
+    overflow: hidden;
+    animation: appear 0.8s forwards;
+}
+
+.card img {
+    width: 60%;
+    max-width: 120px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* Tooltip */
+.card p::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff758c;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.card:hover p::after {
+    opacity: 1;
+    bottom: 55px;
+}
+
+/* -------- PRICE -------- */
+.price {
+    font-size: 18px;
+    color: #ff4d6d;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+/* -------- BOTONES -------- */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    background: #25D366;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+/* -------- FOOTER -------- */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(90deg, #ff7eb3, #ff758c, #ff90b0);
+    color: white;
+}
+
+footer a {
+    color: #25D366;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* -------- BOTÓN CHAT -------- */
+#chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
+  color: white;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  z-index: 999;
+  transition: 0.3s;
+}
+
+#chat-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* CHATBOX */
+#chatbox {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 260px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+  display: none;
+  overflow: hidden;
+}
+
+/* APARICIÓN PRODUCTOS */
+.card {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.card:nth-child(1){ animation-delay: 0.2s; }
+.card:nth-child(2){ animation-delay: 0.4s; }
+.card:nth-child(3){ animation-delay: 0.6s; }
+.card:nth-child(4){ animation-delay: 0.8s; }
+.card:nth-child(5){ animation-delay: 1s; }
+.card:nth-child(6){ animation-delay: 1.2s; }
+.card:nth-child(7){ animation-delay: 1.4s; }
+.card:nth-child(8){ animation-delay: 1.6s; }
+
+@keyframes appear {
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="promo-banner">🌸 ¡Envíos gratis por compras mayores a RD$1000! 💖</div>
+
+<header>
+    <h1>✨💖 CREATIVE PACK 💖✨</h1>
+    <p>Jabones artesanales & flores hermosas 🌸🌹💐</p>
+</header>
+
+<div class="container">
+<div class="products">
+
+<div class="card">
+<img src="img/jabon1.jpg">
+<h3>Jabón de Lavanda</h3>
+<p data-tooltip="Relajante y aromático">Relajante</p>
+<div class="price">RD$150</div>
+<a class="btn" href="https://wa.me/18093484783?text=Hola%20quiero%20Jabón%20de%20Lavanda">Comprar</a>
+</div>
+
+<div class="card">
+<img src="img/jabon2.jpg">
+<h3>Jabón de Aloe Vera</h3>
+<p data-tooltip="Hidratación profunda y natural">Hidratación</p>
+<div class="price">RD$130</div>
+<a class="btn" href="https://wa.me/18093484783?text=Hola%20quiero%20Jabón%20de%20Aloe">Comprar</a>
+</div>
+
+<div class="card">
+<img src="img/jabon3.jpg">
+<h3>Jabón de Rosa</h3>
+<p data-tooltip="Aroma elegante y floral">Aroma elegante</p>
+<div class="price">RD$160</div>
+<a class="btn" href="https://wa.me/18093484783?text=Hola%20quiero%20Jabón%20de%20Rosa">Comprar</a>
+</div>
+
+<div class="card">
+<img src="img/jabon4.jpg">
+<h3>Jabón de Carbón</h3>
+<p data-tooltip="Limpieza profunda y detox">Limpieza profunda</p>
+<div class="price">RD$170</div>
+<a class="btn" href="https://wa.me/18093484783?text=Hola%20quiero%20Jabón%20de%20Carbón">Comprar</a>
+</div>
+
+<div class="card">
+<img src="img/rosas.jpg">
+<h3>Ramo de Rosas</h3>
+<p data-tooltip="Perfecto regalo para cualquier ocasión">Perfecto regalo</p>
+<div class="price">RD$800</div>
+<a class="btn" href="https://wa.me/18093484783?text=Hola%20quiero%20Rosas">Comprar</a>
+</div>
+
+<div class="card">
+<img src="img/flores1.jpg">
+<h3>Flores Mixtas</h3>
+<p data-tooltip="Colores vibrantes y alegres">Colores vibrantes</p>
+<div class="price">RD$600</div>
+<a class="btn" href="https://wa.me/18093484783?text=Hola%20quiero%20Flores%20Mixtas">Comprar</a>
+</div>
+
+<div class="card">
+<img src="img/orquideas.jpg">
+<h3>Orquídeas</h3>
+<p data-tooltip="Elegancia y sofisticación">Elegancia</p>
+<div class="price">RD$950</div>
+<a class="btn" href="https://wa.me/18093484783?text=Hola%20quiero%20Orquídeas">Comprar</a>
+</div>
+
+<div class="card">
+<img src="img/girasoles.jpg">
+<h3>Girasoles</h3>
+<p data-tooltip="Alegría y luz en tu hogar">Alegría</p>
+<div class="price">RD$700</div>
+<a class="btn" href="https://wa.me/18093484783?text=Hola%20quiero%20Girasoles">Comprar</a>
+</div>
+
+</div>
+</div>
+
+<footer>
+💼 CREATIVE PACK - Tienda Oficial<br>
+📲 WhatsApp: +1 809-348-4783<br>
+<a href="#">Instagram</a> | <a href="#">Facebook</a>
+</footer>
+
+<div id="chat-toggle" onclick="toggleChat()">💬</div>
+
+<div id="chatbox">
+  <div id="chat-header">CREATIVE PACK</div>
+  <div id="chat-body">
+    Hola 👋<br><br>
+🌸 Bienvenido a CREATIVE PACK<br>
+Tenemos jabones artesanales y flores hermosas 💖<br><br>
+¿Te gustaría hacer un pedido ahora?
+  </div>
+  <a id="chat-btn" href="https://wa.me/18093484783?text=Hola%20👋%20quiero%20información%20de%20sus%20productos" target="_blank">
+    📲 WhatsApp
+  </a>
+</div>
+
+<script>
+function toggleChat() {
+  var chat = document.getElementById("chatbox");
+  chat.style.display = chat.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
